@@ -92,7 +92,7 @@ if authorizationGate.wait(timeout: .now() + 30) == .timedOut {
     fail("permission_timeout", "等语音识别授权等太久了。再试一次，或者去「系统设置 → 隐私与安全性 → 语音识别」里看看。")
 }
 if !speechAuthorized {
-    fail("no_speech_permission", "还没允许使用语音识别。去「系统设置 → 隐私与安全性 → 语音识别」里把 kaii 打开。")
+    fail("no_speech_permission", "还没允许使用语音识别。去「系统设置 → 隐私与安全性 → 语音识别」里把 k_agent 打开。")
 }
 
 private let microphoneGate = DispatchSemaphore(value: 0)
@@ -113,7 +113,7 @@ if microphoneGate.wait(timeout: .now() + 30) == .timedOut {
     fail("permission_timeout", "等麦克风授权等太久了。再试一次。")
 }
 if !microphoneAuthorized {
-    fail("no_microphone_permission", "还没允许使用麦克风。去「系统设置 → 隐私与安全性 → 麦克风」里把 kaii 打开。")
+    fail("no_microphone_permission", "还没允许使用麦克风。去「系统设置 → 隐私与安全性 → 麦克风」里把 k_agent 打开。")
 }
 
 // ── 录音与识别 ────────────────────────────────────────────

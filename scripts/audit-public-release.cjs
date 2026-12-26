@@ -132,7 +132,7 @@ const report = {
 if (jsonMode) {
   process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
 } else {
-  process.stdout.write(`Kaii public-release audit: ${report.ready ? "READY" : "NOT READY"}\n`);
+  process.stdout.write(`k_agent public-release audit: ${report.ready ? "READY" : "NOT READY"}\n`);
   process.stdout.write(`tracked=${report.trackedFiles} blockers=${report.blockerCount} warnings=${report.warningCount}\n`);
   for (const item of blockers) process.stdout.write(`BLOCK ${item.code} | ${item.file} | ${item.detail}\n`);
   for (const item of warnings) process.stdout.write(`WARN  ${item.code} | ${item.file} | ${item.detail}\n`);

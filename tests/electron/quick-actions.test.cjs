@@ -144,13 +144,13 @@ test("a quick run uses its own system prompt and carries no memory, web or tools
   assert.equal(result.ok, true);
   assert.equal(captured.length, 1);
   const system = captured[0].messages[0].content;
-  assert.match(system, /你是 kaii 的快捷处理/);
+  assert.match(system, /你是 k_agent 的快捷处理/);
   assert.equal((system.match(/【说人话】/g) || []).length, 1, "快捷处理必须继承且只继承一份轻量 CORE");
   assert.match(system, /原文的事实、语言、格式/);
-  assert.ok(system.lastIndexOf("【格式边界】") > system.indexOf("你是 kaii 的快捷处理"));
+  assert.ok(system.lastIndexOf("【格式边界】") > system.indexOf("你是 k_agent 的快捷处理"));
   assert.equal(system.includes("本机长期记忆"), false, "快捷处理不该带记忆段落");
   assert.equal(system.includes("联网检索摘要"), false, "快捷处理不该带联网段落");
-  assert.equal(system.includes("现在你在 kaii 的工程模式里"), false, "快捷处理不该带工具说明");
+  assert.equal(system.includes("现在你在 k_agent 的工程模式里"), false, "快捷处理不该带工具说明");
   assert.equal(captured[0].messages.length, 2, "只有系统提示和这一条待处理文字");
 });
 
@@ -192,7 +192,7 @@ test("a canvas replacement inherits the core but its exact replacement contract 
   assert.equal((system.match(/【说人话】/g) || []).length, 1);
   assert.match(system, /只输出改好之后的那一段本身/);
   assert.match(system, /原文的事实、语言、格式/);
-  assert.ok(system.lastIndexOf("【格式边界】") > system.indexOf("你是 kaii 的写作画布"));
+  assert.ok(system.lastIndexOf("【格式边界】") > system.indexOf("你是 k_agent 的写作画布"));
 });
 
 test("the tray menu reflects the real model state and never lies about it", () => {
@@ -204,8 +204,8 @@ test("the tray menu reflects the real model state and never lies about it", () =
   assert.ok(labels.includes("启动模型"));
   assert.equal(labels.includes("停止模型（释放内存）"), false);
   assert.ok(labels.includes("快捷处理剪贴板"));
-  assert.ok(labels.includes("打开 kaii-agent"));
-  assert.ok(labels.includes("退出 kaii-agent"));
+  assert.ok(labels.includes("打开 k_agent"));
+  assert.ok(labels.includes("退出 k_agent"));
 
   // 状态行是纯展示，不该可点。
   const statusItem = stopped.items.find((item) => item.label.startsWith("模型："));
@@ -227,7 +227,7 @@ test("the tray icon is a template image so it works in light and dark menu bars"
 });
 
 test("the panel survives the moment it appears from a background app", () => {
-  // 真实故障：按快捷键时 kaii 在后台，窗口 show() 后拿不到键盘焦点，
+  // 真实故障：按快捷键时 k_agent 在后台，窗口 show() 后拿不到键盘焦点，
   // 立刻触发一次 blur，被"失焦就收起"的逻辑当场藏掉——用户看到的是"按了没反应"。
   const source = require("node:fs").readFileSync(path.resolve(__dirname, "../../electron/main.cjs"), "utf8");
 

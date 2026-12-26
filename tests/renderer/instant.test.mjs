@@ -84,7 +84,7 @@ test("时间戳：10 位当秒、13 位当毫秒；离谱年份不认", () => {
 });
 
 test("清理文本：中英文之间补空格，但标点两侧不动", () => {
-  assert.equal(instant.cleanText("这是kaii应用"), "这是 kaii 应用");
+  assert.equal(instant.cleanText("这是k_agent应用"), "这是 k_agent 应用");
   assert.equal(instant.cleanText("中文，English"), "中文，English");
 });
 

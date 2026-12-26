@@ -49,7 +49,7 @@
   }
 
   const knowledge = [{
-    id: "lib1", path: "/tmp/kaii-demo/资料/合同", label: "合同", enabled: true,
+    id: "lib1", path: "/tmp/k_agent-demo/资料/合同", label: "合同", enabled: true,
     fileCount: 42, sectionCount: 380, characters: 412345, indexedAt: Date.now() - 7200e3,
     skipped: [{ path: "旧扫描.pdf", reason: "提取不出文字" }], exists: true, stale: view === "stale",
     excludes: ["草稿"],
@@ -66,7 +66,7 @@
   ];
   if (view === "showcase") {
     Object.assign(knowledge[0], {
-      path: "/tmp/kaii-demo/资料/产品文档", label: "示例资料", fileCount: 3,
+      path: "/tmp/k_agent-demo/资料/产品文档", label: "示例资料", fileCount: 3,
       sectionCount: 12, characters: 0, skipped: [], excludes: ["草稿", "旧版"],
     });
     schedules.splice(0, schedules.length,
@@ -118,7 +118,7 @@
       { name: "documents", bytes: 21e6 }, { name: "images", bytes: 8e6 }, { name: "backups", bytes: 5.6e6 }] }),
     appInfo: async () => ({ version: "0.9.0", electron: "38.2.0", node: "22", chrome: "140" }),
     usageSummary: async () => ({ today: { local: 4 }, week: { local: 22, deepseek: 6 } }),
-    dataDirectory: async () => "~/Library/Application Support/kaii-demo",
+    dataDirectory: async () => "~/Library/Application Support/k_agent-demo",
     previewKnowledge: async () => view === "showcase" ? [
       { index: 1, library: "示例资料", file: "使用说明.md", label: "模型设置", excerpt: "在首次设置中选择 DeepSeek、GLM 或 Kimi，粘贴对应的 API key。其他服务可以稍后在设置里添加。" },
       { index: 2, library: "示例资料", file: "写作流程.md", label: "资料准备", excerpt: "将经常查阅的文件放入资料目录，建立索引。提问前可以先预览检索到的片段。" },
@@ -288,12 +288,12 @@
   ];
   if (view === "showcase") {
     conversations.splice(0, conversations.length, {
-      id: "c1", title: "kaii 使用说明", skillId: "none", projectId: "p1",
+      id: "c1", title: "k_agent 使用说明", skillId: "none", projectId: "p1",
       provider: "deepseek", model: "deepseek-chat", createdAt: now, updatedAt: now,
       messages: [
-        { id: "showcase-user", role: "user", content: "把 kaii 的入门步骤整理成一份短说明。", createdAt: now },
+        { id: "showcase-user", role: "user", content: "把 k_agent 的入门步骤整理成一份短说明。", createdAt: now },
         { id: "showcase-answer", role: "assistant", modelLabel: "演示内容", createdAt: now,
-          content: "# 从第一条提问开始\n\nkaii 把常用的 AI 工作放在同一个窗口。接入自己的模型账号后，就可以提问、读文件和整理写作内容。\n\n## 选择模型\n\n在首次设置中选择 DeepSeek、GLM 或 Kimi，粘贴对应的 API key。选一家即可，其他服务可以稍后在设置里添加。\n\n## 带着资料提问\n\n导入一份文档，先查看提取内容，再写下问题。经常使用的资料可以放进项目或建立本机知识库。\n\n## 把回答改成文稿\n\n将回答放入画布，直接调整文字，选中段落后继续改写。完成后导出 Markdown、Word 或 PDF。\n\n## 留下任务记录\n\n重复操作可以批量处理，也可以设为定时任务。任务工作台集中显示运行进展和结果。" },
+          content: "# 从第一条提问开始\n\nk_agent 把常用的 AI 工作放在同一个窗口。接入自己的模型账号后，就可以提问、读文件和整理写作内容。\n\n## 选择模型\n\n在首次设置中选择 DeepSeek、GLM 或 Kimi，粘贴对应的 API key。选一家即可，其他服务可以稍后在设置里添加。\n\n## 带着资料提问\n\n导入一份文档，先查看提取内容，再写下问题。经常使用的资料可以放进项目或建立本机知识库。\n\n## 把回答改成文稿\n\n将回答放入画布，直接调整文字，选中段落后继续改写。完成后导出 Markdown、Word 或 PDF。\n\n## 留下任务记录\n\n重复操作可以批量处理，也可以设为定时任务。任务工作台集中显示运行进展和结果。" },
       ],
     });
   }

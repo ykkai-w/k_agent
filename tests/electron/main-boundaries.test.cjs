@@ -594,7 +594,7 @@ test("automatic web mode searches fresh facts but leaves local transformations a
   ]) assert.equal(subject.shouldUseWeb(query), false, `不应联网：${query}`);
 });
 
-test("automatic web mode does not call kaii search for an offline question", async () => {
+test("automatic web mode does not call k_agent search for an offline question", async () => {
   let searchCalls = 0;
   const fetchImpl = async (url) => {
     if (url.endsWith("/health")) return new Response("{}", { status: 200 });
@@ -650,7 +650,7 @@ test("GLM normal chat uses native web search and emits official structured sourc
       },
     });
     assert.equal(result.ok, true);
-    assert.equal(kaiiSearchCalls, 0, "GLM 原生联网不应先跑 kaii 预搜索");
+    assert.equal(kaiiSearchCalls, 0, "GLM 原生联网不应先跑 k_agent 预搜索");
     assert.deepEqual(body.tools, [{
       type: "web_search",
       web_search: {
@@ -695,7 +695,7 @@ test("GLM native-web parameter errors fall back once, while ordinary model error
       userDataPath: userData,
       searchWebImpl: async () => {
         searchCalls += 1;
-        return [{ title: "kaii 搜索结果", url: "https://example.org/fallback", snippet: "备用摘要", searchedAt: "2026-08-13T00:00:00.000Z" }];
+        return [{ title: "k_agent 搜索结果", url: "https://example.org/fallback", snippet: "备用摘要", searchedAt: "2026-08-13T00:00:00.000Z" }];
       },
       readTopResultsImpl: async (sources) => sources,
       fetchImpl: async (_url, options = {}) => {
@@ -714,7 +714,7 @@ test("GLM native-web parameter errors fall back once, while ordinary model error
     assert.equal(modelCalls, 2);
     assert.equal(searchCalls, 1);
     assert.equal(bodies[1].tools, undefined);
-    assert.match(bodies[1].messages[0].content, /kaii 搜索结果/);
+    assert.match(bodies[1].messages[0].content, /k_agent 搜索结果/);
 
     subject.resetState();
     let ordinaryCalls = 0;
@@ -1047,7 +1047,7 @@ test("quit helper only signals the explicitly owned child", () => {
   assert.deepEqual(signals, ["SIGTERM"]);
 });
 
-test("skill catalog exposes concise kaii labels", () => {
+test("skill catalog exposes concise k_agent labels", () => {
   assert.deepEqual(subject.SKILL_CATALOG_OVERRIDES.kaiplot, {
     name: "图表设计",
     description: "把数据做成清楚、专业的图表。",

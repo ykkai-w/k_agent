@@ -192,7 +192,7 @@ export function conversationToHtml(conversation: Conversation, options: ExportOp
         : "";
 
       return `<section class="turn ${message.role === "user" ? "me" : "kaii"}">
-  <div class="who">${message.role === "user" ? "我" : "kaii"}</div>
+  <div class="who">${message.role === "user" ? "我" : "k_agent"}</div>
   ${notes.map((note) => `<p class="attachment-note">${note}</p>`).join("")}
   <div class="body">${body}</div>
   ${sources}
@@ -201,7 +201,7 @@ export function conversationToHtml(conversation: Conversation, options: ExportOp
     .join("\n");
 
   const footer = options.footer
-    ?? `这份文档由 kaii 在本机生成于 ${stamp}。`;
+    ?? `这份文档由 k_agent 在本机生成于 ${stamp}。`;
 
   return `<!doctype html>
 <html lang="zh-CN">
@@ -262,7 +262,7 @@ export function projectToHtml(
   <ol>${ordered.map((item) => `<li>${escapeHtml(item.title || "未命名对话")}</li>`).join("")}</ol>
 </div>
 ${sections.map((section) => `<div class="project-part">${section}</div>`).join("\n")}
-<div class="doc-foot">${escapeHtml(options.footer ?? `这份材料由 kaii 在本机生成于 ${stamp}。`)}</div>
+<div class="doc-foot">${escapeHtml(options.footer ?? `这份材料由 k_agent 在本机生成于 ${stamp}。`)}</div>
 </body>
 </html>
 `;

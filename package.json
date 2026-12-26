@@ -1,5 +1,5 @@
 {
-  "name": "kaii-agent",
+  "name": "k_agent",
   "version": "0.1.0",
   "private": true,
   "license": "MIT",
@@ -47,7 +47,7 @@
   },
   "build": {
     "appId": "io.github.ykkaiw.kaii",
-    "productName": "kaii-agent",
+    "productName": "k_agent",
     "asar": true,
     "files": [
       "dist/**/*",
@@ -81,7 +81,7 @@
         "dir",
         "dmg"
       ],
-      "artifactName": "kaii-agent-${version}-${arch}.${ext}"
+      "artifactName": "k_agent-${version}-${arch}.${ext}"
     },
     "directories": {
       "output": "release"

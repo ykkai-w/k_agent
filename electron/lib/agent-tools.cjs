@@ -738,7 +738,7 @@ async function terminateProcessTree(child, {
   let killedGroup = false;
   const cleanupErrors = [];
   // detached:true 让直接子进程成为新进程组的组长。只对这个已隔离、
-  // 且组号与我们刚 spawn 出来的 pid 相同的组发信号，避免误伤 kaii 自身。
+  // 且组号与我们刚 spawn 出来的 pid 相同的组发信号，避免误伤 k_agent 自身。
   if (processGroup && Number.isSafeInteger(pid) && pid > 1 && pid !== process.pid) {
     try {
       process.kill(-pid, "SIGKILL");
@@ -1551,7 +1551,7 @@ function toolDefinitions({ writable = false } = {}) {
 async function executeToolCall({ tool, args }, ctx) {
   const definition = TOOLS[tool];
   if (!definition) throw new TypeError("没有这个工具");
-  if (definition.write && !ctx.writable) throw new Error("这个工作区只读，kaii 不会改动任何文件");
+  if (definition.write && !ctx.writable) throw new Error("这个工作区只读，k_agent 不会改动任何文件");
   const started = Date.now();
   const result = await definition.run(args, ctx);
   const modelOutput = truncateToUtf8Bytes(result.modelText ?? "", ctx.maxModelBytes ?? MAX_MODEL_OUTPUT_BYTES);

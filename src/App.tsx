@@ -526,7 +526,7 @@ function LockScreen({ onUnlock }: { onUnlock: () => void }) {
   return (
     <div className="lock-screen">
       <div className="lock-box">
-        <img className="lock-logo" src="./logos/kaii-k-a.svg" alt="kaii-agent" />
+        <img className="lock-logo" src="./logos/kaii-k-a.svg" alt="k_agent" />
         <strong>输入锁码</strong>
         <input
           type="password"
@@ -1159,7 +1159,7 @@ export default function App() {
 
   useEffect(() => {
     const title = (activeConversation?.title);
-    document.title = title && title !== "新对话" ? `${title} · kaii-agent` : "kaii-agent";
+    document.title = title && title !== "新对话" ? `${title} · k_agent` : "k_agent";
   }, [activeConversation?.title]);
 
   useEffect(() => {
@@ -1416,8 +1416,8 @@ export default function App() {
           reloadedConversations.some((item) => item.id === current) ? current : reloadedConversations[0].id
         ));
         restoreNotice = reconciled.action === "committed"
-          ? "上次恢复已完整落盘，kaii 已回读确认。"
-          : "上次恢复在提交中断，kaii 已回到恢复前的完整数据。";
+          ? "上次恢复已完整落盘，k_agent 已回读确认。"
+          : "上次恢复在提交中断，k_agent 已回到恢复前的完整数据。";
       }
       setInitialState(state);
       setSettings(state.settings);
@@ -1438,7 +1438,7 @@ export default function App() {
       if (restoreNotice) setStorageWarning(restoreNotice);
       else if (taskStorageBlocked.current) {
         setStorageWarning(initialTaskStorage.status === "unsupported"
-          ? "任务结果由更新版 kaii 写入，已保留原数据并暂停自动保存。"
+          ? "任务结果由更新版 k_agent 写入，已保留原数据并暂停自动保存。"
           : "任务结果库完整性异常，已保留原数据并暂停自动保存。");
       }
 
@@ -1474,7 +1474,7 @@ export default function App() {
         void window.kaiLocal.pruneDocuments([...referencedDocumentIds(stored.conversations), ...projectDocIds]).catch(() => {});
       } else {
         setStorageWarning(stored.status === "unsupported"
-          ? "检测到由更新版 kaii 写入的对话数据。已暂停自动保存和附件清理，原文件没有改动。"
+          ? "检测到由更新版 k_agent 写入的对话数据。已暂停自动保存和附件清理，原文件没有改动。"
           : "检测到对话数据不完整。已暂停自动保存和附件清理，原文件没有改动。"
         );
       }
@@ -2258,7 +2258,7 @@ export default function App() {
     if (format === "txt") {
       // 纯文本：给不认 Markdown 的地方用（邮件正文、工单系统、记事本）。
       const text = conversation.messages
-        .map((item) => `${item.role === "user" ? "我" : "kaii"}：\n${stripMarkdown(item.content)}`)
+        .map((item) => `${item.role === "user" ? "我" : "k_agent"}：\n${stripMarkdown(item.content)}`)
         .join("\n\n");
       saveBlob(text, "text/plain;charset=utf-8", safeFileName(conversation.title, "txt"));
       return;
@@ -2305,7 +2305,7 @@ export default function App() {
     const blob = new Blob([bytes.buffer as ArrayBuffer], { type: "application/zip" });
     const anchor = document.createElement("a");
     anchor.href = URL.createObjectURL(blob);
-    anchor.download = `kaii-对话-${new Date().toISOString().slice(0, 10)}.zip`;
+    anchor.download = `k_agent-对话-${new Date().toISOString().slice(0, 10)}.zip`;
     anchor.click();
     URL.revokeObjectURL(anchor.href);
     setStorageWarning(`已导出 ${entries.length} 段对话。`);
@@ -3140,7 +3140,7 @@ export default function App() {
       setAgentRuns((current) => [latest, ...current.filter((item) => item.id !== latest.id)].slice(0, 80));
       if (!latest.resumable) {
         const stale = latest.checkpoint?.changedPaths.some((item) => item.stale);
-        const error = stale ? "相关文件已经变化，kaii 没有贸然覆盖。请重新交代要继续的部分。" : "这次任务没有可恢复的进度。";
+        const error = stale ? "相关文件已经变化，k_agent 没有贸然覆盖。请重新交代要继续的部分。" : "这次任务没有可恢复的进度。";
         setBootError(error);
         return { ok: false, message: error };
       }
@@ -3535,7 +3535,7 @@ export default function App() {
   }, [requestId]);
 
   if (bootPhase === "loading") {
-    return <div className="boot-screen"><LoaderCircle className="spin" /> 正在打开 kaii-agent</div>;
+    return <div className="boot-screen"><LoaderCircle className="spin" /> 正在打开 k_agent</div>;
   }
 
   if (bootPhase === "error" || !initialState) {
@@ -3544,7 +3544,7 @@ export default function App() {
         <div className="boot-paper" role="alert">
           <div className="boot-mark"><img src="./logos/kaii-k-a.svg" alt="" /></div>
           <span className="boot-kicker">没有准备好</span>
-          <h1>kaii-agent 还没打开</h1>
+          <h1>k_agent 还没打开</h1>
           <p>{bootFailure || "应用没有完成初始化。"}</p>
           <div className="boot-actions">
             <button className="primary" type="button" onClick={() => void initializeApp()}>
@@ -3710,7 +3710,7 @@ export default function App() {
         />
         <div className="brand-row">
           <div className="brand-mark"><img src="./logos/kaii-k-a.svg" alt="" /></div>
-          <div><strong>kaii-agent</strong></div>
+          <div><strong>k_agent</strong></div>
         </div>
 
         <button className="new-chat" type="button" onClick={createChat}>
@@ -4068,7 +4068,7 @@ export default function App() {
                                   `# ${conversation.title}`,
                                   "",
                                   ...conversation.messages.flatMap((item) => [
-                                    `## ${item.role === "user" ? "我" : "kaii"}`,
+                                    `## ${item.role === "user" ? "我" : "k_agent"}`,
                                     "",
                                     item.content,
                                     "",
@@ -4171,7 +4171,7 @@ export default function App() {
                             <button type="button" onClick={() => {
                               setConversationMenu(null);
                               const text = conversation.messages
-                                .map((item) => `${item.role === "user" ? "我" : "kaii"}：${item.content}`)
+                                .map((item) => `${item.role === "user" ? "我" : "k_agent"}：${item.content}`)
                                 .join("\n\n");
                               void navigator.clipboard.writeText(text);
                             }}>
@@ -4587,7 +4587,7 @@ export default function App() {
                   )}
                   <div
                     className={`speaker-avatar ${message.role}`}
-                    aria-label={message.role === "assistant" ? "kaii-agent" : "Me"}
+                    aria-label={message.role === "assistant" ? "k_agent" : "Me"}
                     title={[
                       `第 ${activeConversation.messages.slice(0, messageIndex + 1).filter((item) => item.role === "user").length || 1} 轮`,
                       message.createdAt ? new Date(message.createdAt).toLocaleString("zh-CN") : "",
@@ -5030,7 +5030,7 @@ export default function App() {
             </div>
           ) : (
             <div className="empty-state">
-              <div className="hero-art"><img src="./logos/kaii-k-a.svg" alt="kaii-agent" /></div>
+              <div className="hero-art"><img src="./logos/kaii-k-a.svg" alt="k_agent" /></div>
               <div className="empty-title">
               <h1>{greetingNow()}</h1>
               <p className="empty-date">{new Date().toLocaleDateString("zh-CN", { month: "long", day: "numeric", weekday: "long" })}</p>
@@ -5488,7 +5488,7 @@ export default function App() {
           </div>
           {toolsEnabled && activeWorkspace && (
             <div className="agent-hint">
-              工程模式开着：kaii 会真的去读 <b>{activeWorkspace.path}</b>
+              工程模式开着：k_agent 会真的去读 <b>{activeWorkspace.path}</b>
               {activeWorkspace.writable ? "，并且可以改文件、跑白名单命令。每一步都有记录，可以单独撤销。" : "，当前只读，不会改动任何文件。"}
               <button type="button" onClick={() => setWorkspaceOpen(true)}>管理</button>
             </div>
@@ -6257,7 +6257,7 @@ function MemoryPanel({
 
   return (
     <div className="modal-backdrop" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
-      <section className="memory-panel" role="dialog" aria-modal="true" aria-label="kaii-agent 记忆库">
+      <section className="memory-panel" role="dialog" aria-modal="true" aria-label="k_agent 记忆库">
         <header>
           <div><h2>记忆</h2></div>
           <button className="icon-button" type="button" aria-label="关闭记忆库" onClick={onClose}><X size={18} /></button>
@@ -6443,7 +6443,7 @@ function SettingsPanel({
 
   return (
     <div className="modal-backdrop" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
-      <section className="settings-panel" role="dialog" aria-modal="true" aria-label="kaii-agent 设置">
+      <section className="settings-panel" role="dialog" aria-modal="true" aria-label="k_agent 设置">
         <header>
           <div><h2>设置</h2></div>
           <button className="icon-button" type="button" aria-label="关闭设置" onClick={onClose}><X size={18} /></button>
@@ -6706,7 +6706,7 @@ function SettingsPanel({
                 const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
                 const link = document.createElement("a");
                 link.href = URL.createObjectURL(blob);
-                link.download = `kaii-settings-${new Date().toISOString().slice(0, 10)}.json`;
+                link.download = `k_agent-settings-${new Date().toISOString().slice(0, 10)}.json`;
                 link.click();
                 URL.revokeObjectURL(link.href);
               }}
@@ -6782,7 +6782,7 @@ function SettingsPanel({
               </button>
             </details>
           )}
-          {appInfo && <small>kaii-agent {appInfo.version} · Electron {appInfo.electron}</small>}
+          {appInfo && <small>k_agent {appInfo.version} · Electron {appInfo.electron}</small>}
         </div>
 
         <div className="settings-diagnose">
@@ -6878,7 +6878,7 @@ function SettingsPanel({
                 const url = URL.createObjectURL(blob);
                 const anchor = document.createElement("a");
                 anchor.href = url;
-                anchor.download = `kaii-备份-${new Date().toISOString().slice(0, 10)}.json`;
+                anchor.download = `k_agent-备份-${new Date().toISOString().slice(0, 10)}.json`;
                 anchor.click();
                 URL.revokeObjectURL(url);
               }}
@@ -7108,7 +7108,7 @@ function SettingsPanel({
               const url = URL.createObjectURL(blob);
               const anchor = document.createElement("a");
               anchor.href = url;
-              anchor.download = `kaii-conversations-${new Date().toISOString().slice(0, 10)}.json`;
+              anchor.download = `k_agent-conversations-${new Date().toISOString().slice(0, 10)}.json`;
               anchor.click();
               URL.revokeObjectURL(url);
             }}><Download size={14} /> 导出</button>

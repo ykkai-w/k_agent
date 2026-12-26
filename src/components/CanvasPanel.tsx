@@ -7,7 +7,7 @@ function randomId(prefix: string) {
   return `${prefix}-${crypto.randomUUID()}`;
 }
 
-// 写作画布：回答变成一篇可以直接编辑的文档，选中某一段交给 kaii 就地改。
+// 写作画布：回答变成一篇可以直接编辑的文档，选中某一段交给 k_agent 就地改。
 // 和聊天的区别是改动会落回文档本身，而不是又生成一条新消息。
 export default function CanvasPanel({
   title,
@@ -512,7 +512,7 @@ export default function CanvasPanel({
                 const url = URL.createObjectURL(blob);
                 const anchor = document.createElement("a");
                 anchor.href = url;
-                anchor.download = `${title.replace(/[\\/:*?"<>|\s]+/g, "-").slice(0, 40) || "kaii"}.md`;
+                anchor.download = `${title.replace(/[\\/:*?"<>|\s]+/g, "-").slice(0, 40) || "k_agent"}.md`;
                 anchor.click();
                 URL.revokeObjectURL(url);
               }}

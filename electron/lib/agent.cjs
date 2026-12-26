@@ -70,7 +70,7 @@ function buildAgentSystemPrompt({
     const sections = [
       basePrompt,
       [
-        "现在是 kaii 工程模式。",
+        "现在是 k_agent 工程模式。",
         `工作区：${label}（${root}）`,
         `权限：${writable ? "可读写" : "只读"}。最多 ${maxRounds} 轮工具调用。`,
         invocation,
@@ -96,7 +96,7 @@ function buildAgentSystemPrompt({
   const sections = [
     basePrompt,
     [
-      "现在你在 kaii 的工程模式里工作，可以调用本机受限工具。",
+      "现在你在 k_agent 的工程模式里工作，可以调用本机受限工具。",
       `工作区：${label}（${root}）`,
       `改写权限：${writable ? "已开启，可以写文件和跑命令" : "未开启，只能读"}`,
       "",
@@ -459,7 +459,7 @@ function writeProjectNoteTemplate(rootPath, summary) {
   const body = [
     "# 这个项目",
     "",
-    "<!-- kaii 每次进入工程模式都会读这份文件。写你希望它一直记得的事。 -->",
+    "<!-- k_agent 每次进入工程模式都会读这份文件。写你希望它一直记得的事。 -->",
     "",
     "## 是什么",
     "",

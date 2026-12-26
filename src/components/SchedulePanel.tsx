@@ -400,7 +400,7 @@ export default function SchedulePanel({
         </div>
 
         <footer>
-          <small>kaii-agent 关闭时不会运行；忙碌时会等当前回答结束。</small>
+          <small>k_agent 关闭时不会运行；忙碌时会等当前回答结束。</small>
           <div className="schedule-io">
             <button
               type="button"
@@ -411,7 +411,7 @@ export default function SchedulePanel({
                 const url = URL.createObjectURL(blob);
                 const anchor = document.createElement("a");
                 anchor.href = url;
-                anchor.download = "kaii-定时任务.json";
+                anchor.download = "k_agent-定时任务.json";
                 anchor.click();
                 URL.revokeObjectURL(url);
               }}
@@ -430,7 +430,7 @@ export default function SchedulePanel({
                   try {
                     const parsed = JSON.parse(await file.text());
                     if (parsed?.app !== "kaii-schedules" || !Array.isArray(parsed.items)) {
-                      setError("请选择 kaii-agent 导出的定时任务文件。");
+                      setError("请选择 k_agent 导出的定时任务文件。");
                       return;
                     }
                     // 逐条走正常校验；坏的跳过，最后告知成了几条。

@@ -137,14 +137,14 @@ export function parseBackup(text: string): RestoreResult {
     return { ok: false, error: "这个文件不是合法的 JSON。", ...empty };
   }
   if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-    return { ok: false, error: "这个文件看起来不是 kaii 的备份。", ...empty };
+    return { ok: false, error: "这个文件看起来不是 k_agent 的备份。", ...empty };
   }
   const payload = parsed as Partial<BackupPayload>;
   if (payload.app !== "kaii") {
-    return { ok: false, error: "这个文件不是 kaii 导出的。", ...empty };
+    return { ok: false, error: "这个文件不是 k_agent 导出的。", ...empty };
   }
   if (payload.backupVersion !== BACKUP_VERSION) {
-    return { ok: false, error: `备份版本是 ${payload.backupVersion}，这个版本的 kaii 认不了。`, ...empty };
+    return { ok: false, error: `备份版本是 ${payload.backupVersion}，这个版本的 k_agent 认不了。`, ...empty };
   }
 
   // 备份文件是外部输入。不能靠 TypeScript 的类型断言把原始对象直接塞进界面：

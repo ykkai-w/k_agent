@@ -1,8 +1,8 @@
-# kaii-agent
+# k_agent
 
-kaii-agent 是一个面向 macOS 的 AI 桌面助手。它参考 Claude Code、Codex 等主流 AI 工具中常见的对话、文件处理和任务执行方式，加入写作画布、知识库、批量处理、定时任务和剪贴板工具，把日常会用到的功能放进同一个窗口。
+k_agent 是一个面向 macOS 的 AI 桌面助手。它参考 Claude Code、Codex 等主流 AI 工具中常见的对话、文件处理和任务执行方式，加入写作画布、知识库、批量处理、定时任务和剪贴板工具，把日常会用到的功能放进同一个窗口。
 
-kaii-agent is an AI desktop assistant for macOS. It draws on common approaches to conversation, file handling, and task execution in mainstream AI tools such as Claude Code and Codex, and adds a writing canvas, knowledge libraries, batch processing, scheduled tasks, and clipboard tools to bring everyday functions into one window.
+k_agent is an AI desktop assistant for macOS. It draws on common approaches to conversation, file handling, and task execution in mainstream AI tools such as Claude Code and Codex, and adds a writing canvas, knowledge libraries, batch processing, scheduled tasks, and clipboard tools to bring everyday functions into one window.
 
 你可以使用自己的 API key 接入 DeepSeek、智谱 GLM 和 Kimi，也可以通过 llama.cpp 运行本机 GGUF 模型。希望接入其他服务时，可以沿着现有模型接口继续扩展。
 
@@ -16,9 +16,9 @@ The project is in early development and already provides core functions for conv
 
 Complete feature and operation list
 
-下表完整列出 14 类、301 项功能、操作及维护能力，按使用场景分类。标有“待真机验证”的条目已有实现，仍需补齐相应的桌面端验证。涉及模型生成的操作使用所选模型，定时任务在 kaii-agent 运行期间执行。
+下表完整列出 14 类、301 项功能、操作及维护能力，按使用场景分类。标有“待真机验证”的条目已有实现，仍需补齐相应的桌面端验证。涉及模型生成的操作使用所选模型，定时任务在 k_agent 运行期间执行。
 
-The tables below list all 301 features, operations, and maintenance capabilities across 14 categories, grouped by use case. Items marked “Native testing pending” have been implemented and still need the corresponding desktop validation. Operations that generate content use the selected model, and scheduled tasks run while kaii-agent is running.
+The tables below list all 301 features, operations, and maintenance capabilities across 14 categories, grouped by use case. Items marked “Native testing pending” have been implemented and still need the corresponding desktop validation. Operations that generate content use the selected model, and scheduled tasks run while k_agent is running.
 
 ### 01 模型与接入
 
@@ -394,7 +394,7 @@ Data, maintenance, and review
 | H17 | 按 7、30 或 90 天回顾对话与用量<br>Review conversations and usage over 7, 30, or 90 days |
 | H18 | 按模型查看使用分布<br>View usage distribution by model |
 | H19 | 生成近期对话主题小结<br>Generate a summary of recent conversation topics |
-| H20 | 查看 kaii-agent 和 Electron 版本<br>View the kaii-agent and Electron versions |
+| H20 | 查看 k_agent 和 Electron 版本<br>View the k_agent and Electron versions |
 | H21 | 界面演示 Harness<br>UI demonstration harness |
 | H22 | 主进程、界面逻辑、原生工具和打包检查<br>Checks for the main process, UI logic, native tools, and packaging |
 
@@ -565,9 +565,9 @@ View deleted conversations and choose to restore or permanently delete them.
 
 Why open source
 
-我希望大家能直接使用 kaii-agent，也希望它能成为一个可供参考和个性化改造的 AI 桌面应用框架。你可以接入自己常用的模型，调整界面和提示词，增加工具，也可以参考其中的前端组件、文件处理和任务管理实现，做一个适合自己的助手。
+我希望大家能直接使用 k_agent，也希望它能成为一个可供参考和个性化改造的 AI 桌面应用框架。你可以接入自己常用的模型，调整界面和提示词，增加工具，也可以参考其中的前端组件、文件处理和任务管理实现，做一个适合自己的助手。
 
-I hope people can use kaii-agent directly, and I also hope it can serve as an AI desktop application framework to learn from and customize. You can connect the models you use, adjust the interface and prompts, add tools, or draw on its frontend components, file handling, and task management to build an assistant that suits you.
+I hope people can use k_agent directly, and I also hope it can serve as an AI desktop application framework to learn from and customize. You can connect the models you use, adjust the interface and prompts, add tools, or draw on its frontend components, file handling, and task management to build an assistant that suits you.
 
 这套应用还有许多可以改进的地方。欢迎分享使用体验、提出具体问题，或提交自己的改动。感谢大家使用和参与。
 

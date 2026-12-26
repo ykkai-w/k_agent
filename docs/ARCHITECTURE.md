@@ -1,6 +1,6 @@
 # 应用结构
 
-kaii-agent 使用 Electron、React 和 TypeScript。界面负责组织任务，主进程负责调用模型、读写文件和保存记录。
+k_agent 使用 Electron、React 和 TypeScript。界面负责组织任务，主进程负责调用模型、读写文件和保存记录。
 
 ```mermaid
 flowchart TB

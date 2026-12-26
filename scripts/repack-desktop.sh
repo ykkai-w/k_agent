@@ -11,11 +11,11 @@ LABEL="${1:?需要一个本轮标签，例如 agent-v1}"
 STAMP="$(date +%Y%m%d)"
 PROJECT="$(cd "$(dirname "$0")/.." && pwd)"
 SOURCE_PROJECT="${KAII_REPACK_SOURCE_ROOT:-$PROJECT}"
-DESKTOP_APP="$HOME/Desktop/kaii-agent.app"
+DESKTOP_APP="$HOME/Desktop/k_agent.app"
 RELEASE="$PROJECT/release"
 STAGE="$RELEASE/manual-$LABEL/stage/app"
-OUT_APP="$RELEASE/manual-$LABEL/kaii-agent.app"
-BACKUP="$RELEASE/previous/kaii-agent-before-$LABEL-$STAMP.app"
+OUT_APP="$RELEASE/manual-$LABEL/k_agent.app"
+BACKUP="$RELEASE/previous/k_agent-before-$LABEL-$STAMP.app"
 SMOKE_ONLY="${KAII_REPACK_SMOKE_ONLY:-0}"
 
 [ -d "$SOURCE_PROJECT" ] || { echo "打包输入根目录不存在：$SOURCE_PROJECT" >&2; exit 1; }
@@ -107,8 +107,12 @@ fi
 (cd "$SOURCE_PROJECT" && npm test)
 [ -f "$SOURCE_PROJECT/dist/index.html" ] || { echo "构建后仍找不到 dist/index.html" >&2; exit 1; }
 
-if [ ! -d "$DESKTOP_APP" ]; then
-  echo "桌面上找不到 kaii-agent.app，无法沿用既有 Electron 壳" >&2
+SOURCE_APP="$DESKTOP_APP"
+if [ ! -d "$SOURCE_APP" ] && [ -d "$HOME/Desktop/kaii-agent.app" ]; then
+  SOURCE_APP="$HOME/Desktop/kaii-agent.app"
+fi
+if [ ! -d "$SOURCE_APP" ]; then
+  echo "桌面上找不到 k_agent.app，无法沿用既有 Electron 壳" >&2
   exit 1
 fi
 
@@ -134,7 +138,7 @@ fi
 echo "==> 备份当前桌面版本到 $BACKUP"
 rm -rf "$BACKUP"
 mkdir -p "$RELEASE/previous"
-cp -R "$DESKTOP_APP" "$BACKUP"
+cp -R "$SOURCE_APP" "$BACKUP"
 
 echo "==> 组装 asar 内容"
 rm -rf "$RELEASE/manual-$LABEL"
@@ -148,49 +152,49 @@ WORK="$(mktemp -d /tmp/kaii-pack-XXXXXX)"
 trap 'rm -rf "$WORK"' EXIT
 
 echo "==> 在 $WORK 组装干净的 Electron 壳"
-ditto --norsrc --noextattr --noqtn "$BACKUP" "$WORK/kaii-agent.app"
-cp "$ASAR_PATH" "$WORK/kaii-agent.app/Contents/Resources/app.asar"
-copy_external_helpers "$WORK/kaii-agent.app/Contents/Resources/bin"
-copy_bundle_icon "$WORK/kaii-agent.app/Contents/Resources/icon.icns"
-mkdir -p "$WORK/kaii-agent.app/Contents/Resources/tray"
-cp "$SOURCE_PROJECT"/resources/tray/*.png "$WORK/kaii-agent.app/Contents/Resources/tray/"
+ditto --norsrc --noextattr --noqtn "$BACKUP" "$WORK/k_agent.app"
+cp "$ASAR_PATH" "$WORK/k_agent.app/Contents/Resources/app.asar"
+copy_external_helpers "$WORK/k_agent.app/Contents/Resources/bin"
+copy_bundle_icon "$WORK/k_agent.app/Contents/Resources/icon.icns"
+mkdir -p "$WORK/k_agent.app/Contents/Resources/tray"
+cp "$SOURCE_PROJECT"/resources/tray/*.png "$WORK/k_agent.app/Contents/Resources/tray/"
 
 # 语音识别要一条单独的用途说明，Electron 的默认 Info.plist 里没有。
 # 顺手把几句英文样板换成人话——这些字是弹权限框时用户唯一看到的解释，
 # "This app needs access to the microphone" 等于什么都没说。
-PLIST="$WORK/kaii-agent.app/Contents/Info.plist"
+PLIST="$WORK/k_agent.app/Contents/Info.plist"
 set_plist_string() {
   /usr/libexec/PlistBuddy -c "Set :$1 $2" "$PLIST" 2>/dev/null \
     || /usr/libexec/PlistBuddy -c "Add :$1 string $2" "$PLIST"
 }
-set_plist_string CFBundleDisplayName "kaii-agent"
-set_plist_string CFBundleName "kaii-agent"
+set_plist_string CFBundleDisplayName "k_agent"
+set_plist_string CFBundleName "k_agent"
 set_plist_string NSSpeechRecognitionUsageDescription "把你说的话转成文字。识别在这台电脑上完成，声音不会发到网上。"
 set_plist_string NSMicrophoneUsageDescription "用来听写。只在你按下说话按钮时录音，松开就停。"
 
-ASAR_SHA="$(shasum -a 256 "$WORK/kaii-agent.app/Contents/Resources/app.asar" | cut -d' ' -f1)"
-VISION_SHA="$(shasum -a 256 "$WORK/kaii-agent.app/Contents/Resources/bin/kaii-vision" | cut -d' ' -f1)"
-DOC_SHA="$(shasum -a 256 "$WORK/kaii-agent.app/Contents/Resources/bin/kaii-doc" | cut -d' ' -f1)"
-SPEECH_SHA="$(shasum -a 256 "$WORK/kaii-agent.app/Contents/Resources/bin/kaii-speech" | cut -d' ' -f1)"
-ICON_SHA="$(shasum -a 256 "$WORK/kaii-agent.app/Contents/Resources/icon.icns" | cut -d' ' -f1)"
+ASAR_SHA="$(shasum -a 256 "$WORK/k_agent.app/Contents/Resources/app.asar" | cut -d' ' -f1)"
+VISION_SHA="$(shasum -a 256 "$WORK/k_agent.app/Contents/Resources/bin/kaii-vision" | cut -d' ' -f1)"
+DOC_SHA="$(shasum -a 256 "$WORK/k_agent.app/Contents/Resources/bin/kaii-doc" | cut -d' ' -f1)"
+SPEECH_SHA="$(shasum -a 256 "$WORK/k_agent.app/Contents/Resources/bin/kaii-speech" | cut -d' ' -f1)"
+ICON_SHA="$(shasum -a 256 "$WORK/k_agent.app/Contents/Resources/icon.icns" | cut -d' ' -f1)"
 
 ASAR_HEADER_SHA="$(node -e 'const crypto = require("node:crypto"); const asar = require(process.argv[1]); process.stdout.write(crypto.createHash("sha256").update(asar.getRawHeader(process.argv[2]).headerString).digest("hex"));' "$SOURCE_PROJECT/node_modules/@electron/asar" "$ASAR_PATH")"
 echo "==> 写回 ElectronAsarIntegrity 的归档头 SHA256"
-/usr/libexec/PlistBuddy -c "Set :ElectronAsarIntegrity:Resources/app.asar:hash $ASAR_HEADER_SHA" "$WORK/kaii-agent.app/Contents/Info.plist"
+/usr/libexec/PlistBuddy -c "Set :ElectronAsarIntegrity:Resources/app.asar:hash $ASAR_HEADER_SHA" "$WORK/k_agent.app/Contents/Info.plist"
 
 echo "==> 本机 ad-hoc 签名（未做 Developer ID 签名与公证）"
-xattr -rc "$WORK/kaii-agent.app"
-codesign --force --deep --sign - "$WORK/kaii-agent.app"
-codesign --verify --verbose=2 "$WORK/kaii-agent.app"
+xattr -rc "$WORK/k_agent.app"
+codesign --force --deep --sign - "$WORK/k_agent.app"
+codesign --verify --verbose=2 "$WORK/k_agent.app"
 
 echo "==> 留一份可追溯的产物"
 rm -rf "$OUT_APP"
-ditto --norsrc --noextattr --noqtn "$WORK/kaii-agent.app" "$OUT_APP"
+ditto --norsrc --noextattr --noqtn "$WORK/k_agent.app" "$OUT_APP"
 codesign --verify "$OUT_APP"
 
 echo "==> 安装到桌面"
 rm -rf "$DESKTOP_APP"
-ditto --norsrc --noextattr --noqtn "$WORK/kaii-agent.app" "$DESKTOP_APP"
+ditto --norsrc --noextattr --noqtn "$WORK/k_agent.app" "$DESKTOP_APP"
 # 完整的 deep/strict 校验已经在未受 FileProvider 管理的 $WORK 中通过。
 # Desktop / Documents 会在复制结束后立刻给 bundle 节点重新附加空 FinderInfo；
 # 这不会改签名或应用字节，却会让 deep/strict 把云盘元数据当成 bundle 污染。

@@ -13,7 +13,7 @@ test("公开说明使用正面、具体的表述，作者保持用户身份", ()
     assert.doesNotMatch(text, /\/Users\/|HANDOVER-|PROGRESS\.md/, file);
   }
   const readme = fs.readFileSync(new URL("README.md", root), "utf8");
-  assert.match(readme, /^# kaii-agent\n/);
+  assert.match(readme, /^# k_agent\n/);
   assert.equal(readme.match(/^## .+/m)?.[0], "## 完整功能与操作清单");
   assert.ok(readme.indexOf("| T14 |") < readme.indexOf("## 部分功能示例"));
   assert.doesNotMatch(readme, /\]\(#完整功能与操作清单\)|<details>/i);

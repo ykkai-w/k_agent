@@ -1433,7 +1433,7 @@ function hydrateImageMessages(messages, userDataPath, { vision = false, nativeIm
           images: [{ dataUrl: picture.dataUrl, name: picture.name }],
         };
       } catch (error) {
-        console.error("[kaii] 原图载入失败，退回 OCR", error?.message || error);
+        console.error("[k_agent] 原图载入失败，退回 OCR", error?.message || error);
       }
     }
     try {
@@ -1468,7 +1468,7 @@ function hydrateDocumentMessages(messages, userDataPath, question) {
         const record = documents.loadDocumentRecord(userDataPath, id);
         parts.push(documents.formatDocumentContext(record, question, { maxBytes: perDocument }));
       } catch (error) {
-        console.error("[kaii] 文档载入失败", id, error?.message || error);
+        console.error("[k_agent] 文档载入失败", id, error?.message || error);
         parts.push("[这份文档的本机记录已经不可用]");
       }
     }
@@ -2453,7 +2453,7 @@ async function streamChat(sender, payload, dependencies = {}) {
       : [];
     const webRequested = options.useWeb && shouldUseWeb(latestUserText);
     // GLM 普通聊天优先用官方原生搜索。Agent 模式已经有函数工具，
-    // 不把两种 tools 塞进同一次请求，继续走 kaii 预搜索。
+    // 不把两种 tools 塞进同一次请求，继续走 k_agent 预搜索。
     const preferNativeWebSearch = webRequested
       && options.useTools === false
       && endpoint.provider.id === "zhipu"
@@ -2555,7 +2555,7 @@ async function streamChat(sender, payload, dependencies = {}) {
         try {
           return [documents.loadDocumentRecord(userDataPath, id)];
         } catch (error) {
-          console.error("[kaii] 项目文档载入失败", id, error?.message || error);
+          console.error("[k_agent] 项目文档载入失败", id, error?.message || error);
           return [];
         }
       });
@@ -2656,7 +2656,7 @@ async function streamChat(sender, payload, dependencies = {}) {
         turn = await runRound(nativeWebSearchPending);
       } catch (error) {
         // 只有原生搜索工具本身被拒绝，且模型还没有吐任何内容/来源时，
-        // 才退回 kaii 预搜索并重发。普通模型错误或已开始的回答绝不重试。
+        // 才退回 k_agent 预搜索并重发。普通模型错误或已开始的回答绝不重试。
         const mayFallback = nativeWebSearchPending
           && !nativeAttemptProducedOutput
           && sources.length === 0
@@ -3116,7 +3116,7 @@ function openQuickWindow() {
   if (!settings.quickEnabled) return null;
 
   const clip = quickActions.normalizeClipText(clipboard.readText());
-  // 按快捷键时 kaii 通常在后台。macOS 下后台应用光调 show() 是抢不到键盘焦点的，
+  // 按快捷键时 k_agent 通常在后台。macOS 下后台应用光调 show() 是抢不到键盘焦点的，
   // 必须先把应用本身提到前台，否则窗口一出现就立刻失焦，会被下面的 blur 逻辑收起来，
   // 用户看到的就是"按了没反应"。
   app.focus({ steal: true });
@@ -3250,7 +3250,7 @@ function buildMemorySuggestionPrompt(existing, question, answer, settings, conte
   ].join("\n");
   const memorySuggestionText = [
     `已经记过的（不要重复）：\n${truncateToUtf8Bytes(existing.slice(0, 20).join("\n") || "（还没有）", 1800)}`,
-    `对话：\n用户：${truncateToUtf8Bytes(question, 1200)}\n\nkaii：${truncateToUtf8Bytes(answer, 2400)}`,
+    `对话：\n用户：${truncateToUtf8Bytes(question, 1200)}\n\nk_agent：${truncateToUtf8Bytes(answer, 2400)}`,
   ].join("\n\n");
   return buildOneShotPrompt({
     systemPrompt: memorySystemContent,
@@ -3812,7 +3812,7 @@ function registerIpcHandlers() {
     if (!question.trim() || !answer.trim()) return { ok: false, items: [] };
     try {
       const raw = await askOnce(
-        `用户的问题：\n${question}\n\nkaii 的回答：\n${answer}`,
+        `用户的问题：\n${question}\n\nk_agent 的回答：\n${answer}`,
         {
           systemPrompt: [
             "基于这段对话，给出三个值得接着问的问题。",
@@ -4903,7 +4903,7 @@ function registerIpcHandlers() {
     assertTrustedIpcEvent(event);
     try {
       if (payload?.app !== "kaii-settings" || typeof payload?.settings !== "object") {
-        throw new Error("请选择 kaii-agent 导出的设置文件。");
+        throw new Error("请选择 k_agent 导出的设置文件。");
       }
       const next = { ...readSettings(), ...sanitizeSettingsPatch(payload.settings) };
       validateFullSettings(next);
@@ -5119,8 +5119,8 @@ function registerIpcHandlers() {
     assertTrustedIpcEvent(event);
     const result = await dialog.showOpenDialog(mainWindow, {
       properties: ["openDirectory", "createDirectory"],
-      title: "选择 kaii-agent 可以查看的项目文件夹",
-      message: "kaii-agent 只能读取这个文件夹里的内容；是否允许改写要单独打开。",
+      title: "选择 k_agent 可以查看的项目文件夹",
+      message: "k_agent 只能读取这个文件夹里的内容；是否允许改写要单独打开。",
     });
     if (result.canceled || !result.filePaths[0]) return null;
     return workspaceLib.addWorkspace(app.getPath("userData"), result.filePaths[0], { writable: false });

@@ -77,10 +77,10 @@ function overlapsUserData(directory, userDataPath) {
 function assertGrantableDirectory(directory, userDataPath) {
   const resolved = normalizeAbsolute(directory, "工作区目录");
   for (const forbidden of forbiddenRoots(userDataPath)) {
-    if (resolved === forbidden) throw new Error(`不能把 ${forbidden} 整个授权给 kaii，请选择具体项目文件夹`);
+    if (resolved === forbidden) throw new Error(`不能把 ${forbidden} 整个授权给 k_agent，请选择具体项目文件夹`);
   }
   if (overlapsUserData(resolved, userDataPath)) {
-    throw new Error("不能授权 kaii 自己的数据目录，也不能授权包含它的上层目录");
+    throw new Error("不能授权 k_agent 自己的数据目录，也不能授权包含它的上层目录");
   }
   let stat;
   try {
@@ -414,7 +414,7 @@ function readTextFile(rootPath, relativePath, { maxBytes = MAX_READ_BYTES, start
   const target = resolveInWorkspace(rootPath, relativePath);
   const stat = fs.statSync(target.absolute);
   if (!stat.isFile()) throw new Error("这不是文件");
-  if (looksBinary(target.absolute)) throw new Error("这是二进制文件，kaii 不读取它的内容");
+  if (looksBinary(target.absolute)) throw new Error("这是二进制文件，k_agent 不读取它的内容");
   if (!Number.isInteger(startLine) || startLine < 1) throw new TypeError("startLine无效");
   if (!Number.isInteger(lineCount) || lineCount < 0 || lineCount > 20_000) throw new TypeError("lineCount无效");
   const raw = fs.readFileSync(target.absolute);

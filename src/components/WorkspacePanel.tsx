@@ -79,7 +79,7 @@ export default function WorkspacePanel({
 
   return (
     <div className="modal-backdrop" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
-      <section className="workspace-panel" role="dialog" aria-modal="true" aria-label="kaii-agent 项目工作区">
+      <section className="workspace-panel" role="dialog" aria-modal="true" aria-label="k_agent 项目工作区">
         <header>
           <div>
             <h2>工作区</h2>
@@ -88,7 +88,7 @@ export default function WorkspacePanel({
         </header>
 
         <p className="panel-note">
-          kaii-agent 只访问已授权的文件夹，默认只读。打开“允许改写”后才可改文件和运行白名单命令。使用云端模型时，读取内容会发送给对应服务。
+          k_agent 只访问已授权的文件夹，默认只读。打开“允许改写”后才可改文件和运行白名单命令。使用云端模型时，读取内容会发送给对应服务。
         </p>
 
         <div className="workspace-actions">

@@ -2,7 +2,7 @@ const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
 
-// 定时任务：让 kaii 到点自己跑一次，结果攒着，回来一起看。
+// 定时任务：让 k_agent 到点自己跑一次，结果攒着，回来一起看。
 //
 // 刻意做得很克制：只支持"每天几点""每小时""每周几几点"这三种，
 // 不做 cron 表达式。个人用途里真正会用到的就这几种，而 cron 写错了

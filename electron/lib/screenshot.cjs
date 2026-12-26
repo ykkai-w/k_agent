@@ -80,7 +80,7 @@ function capture({ mode = "region", spawnImpl = spawn, tmpdir = os.tmpdir() } = 
         return done({
           ok: false,
           message: stderr.trim()
-            || "截图没成功。可能是还没允许录屏：去「系统设置 → 隐私与安全性 → 屏幕录制」里把 kaii 打开。",
+            || "截图没成功。可能是还没允许录屏：去「系统设置 → 隐私与安全性 → 屏幕录制」里把 k_agent 打开。",
         });
       }
       done({ ok: true, filePath: target });

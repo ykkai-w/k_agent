@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
 
-// 消息两侧的身份必须一眼能分清：kaii 用应用标志，用户用蓝底圆形 Me。
+// 消息两侧的身份必须一眼能分清：k_agent 用应用标志，用户用蓝底圆形 Me。
 const appSource = fs.readFileSync(new URL("../../src/App.tsx", import.meta.url), "utf8");
 const cssSource = fs.readFileSync(new URL("../../src/styles.css", import.meta.url), "utf8");
 const codeBlockView = await import(new URL("../../src/lib/code-block-view.ts", import.meta.url).href);
@@ -27,9 +27,9 @@ function atRuleBody(header) {
   assert.fail(`${header} 没有正确收尾`);
 }
 
-test("kaii 和 Me 头像放在各自的消息一侧", () => {
+test("k_agent 和 Me 头像放在各自的消息一侧", () => {
   assert.match(appSource, /className={`speaker-avatar \$\{message\.role\}`}/);
-  assert.match(appSource, /aria-label=\{message\.role === "assistant" \? "kaii-agent" : "Me"\}/);
+  assert.match(appSource, /aria-label=\{message\.role === "assistant" \? "k_agent" : "Me"\}/);
   assert.match(appSource, /message\.role === "assistant" \? <img src="\.\/logos\/kaii-k-a\.svg"/);
   assert.match(appSource, /<span>Me<\/span>/);
 
@@ -115,7 +115,7 @@ test("输入区占独立网格行，展开后不会盖住最后一条消息", ()
   assert.match(appSource, /<section className="composer-wrap" ref={composerWrap}>/);
 });
 
-test("同一份 kaii 标志用于侧栏、首页、AI 头像、启动恢复页和锁屏", () => {
+test("同一份 k_agent 标志用于侧栏、首页、AI 头像、启动恢复页和锁屏", () => {
   const marks = appSource.match(/logos\/kaii-k-a\.svg/g) || [];
   assert.equal(marks.length, 5);
   assert.ok(appSource.includes('className="brand-mark"'));
@@ -217,7 +217,7 @@ test("a conversation exports to readable Markdown", () => {
   const markdown = storage.conversationToMarkdown(conversation);
   assert.match(markdown, /^# 报销的事$/m);
   assert.match(markdown, /^## 我$/m);
-  assert.match(markdown, /^## kaii$/m);
+  assert.match(markdown, /^## k_agent$/m);
   assert.match(markdown, /> 附了文档：员工手册\.pdf/);
   assert.match(markdown, /每晚上限四百二十元。/);
   assert.match(markdown, /1\. \[公司制度\]\(https:\/\/example\.com\/rule\)/);

@@ -266,11 +266,11 @@ test("备份深层坏数据被清洗：null 消息和非字符正文不会进界
   assert.doesNotThrow(() => buildBackup(result.conversations, result.projects, result.prompts));
 });
 
-test("不是 kaii 的文件会被整份拒绝，而不是恢复出半份数据", () => {
+test("不是 k_agent 的文件会被整份拒绝，而不是恢复出半份数据", () => {
   const cases = [
     ["{不是 JSON", /不是合法的 JSON/],
-    ["[1,2,3]", /不是 kaii 的备份/],
-    [JSON.stringify({ app: "别的应用", backupVersion: 1 }), /不是 kaii 导出的/],
+    ["[1,2,3]", /不是 k_agent 的备份/],
+    [JSON.stringify({ app: "别的应用", backupVersion: 1 }), /不是 k_agent 导出的/],
     [JSON.stringify({ app: "kaii", backupVersion: 99 }), /认不了/],
   ];
   for (const [text, pattern] of cases) {

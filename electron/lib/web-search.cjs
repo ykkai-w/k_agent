@@ -110,7 +110,7 @@ function assertContentType(response, expected) {
   if (!contentType.includes(expected)) throw new Error("联网搜索返回了未知格式");
 }
 
-const SEARCH_USER_AGENT = "Mozilla/5.0 (Macintosh; Apple Silicon Mac OS X) AppleWebKit/537.36 kaii/0.1";
+const SEARCH_USER_AGENT = "Mozilla/5.0 (Macintosh; Apple Silicon Mac OS X) AppleWebKit/537.36 k_agent/0.1";
 
 async function duckDuckGoSearch(query, { fetchImpl, signal }) {
   const response = await fetchImpl(`https://html.duckduckgo.com/html/?q=${encodeURIComponent(query)}`, {
@@ -341,7 +341,7 @@ async function fetchPage(rawUrl, {
       headers: {
         accept: "text/html,application/xhtml+xml",
         "accept-language": "zh-CN,zh;q=0.9,en;q=0.6",
-        "user-agent": "Mozilla/5.0 (Macintosh; Apple Silicon Mac OS X) AppleWebKit/537.36 kaii/0.1",
+        "user-agent": "Mozilla/5.0 (Macintosh; Apple Silicon Mac OS X) AppleWebKit/537.36 k_agent/0.1",
       },
       redirect,
       signal: controller.signal,

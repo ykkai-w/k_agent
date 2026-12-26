@@ -171,7 +171,7 @@ export function commitRestorePlan(
     try {
       writeRawSnapshot(plan.previous, storage);
     } catch {
-      return { ok: false, error: "恢复写入失败，且本机回滚也没有完成。重启 kaii 会根据封存日志复原。" };
+      return { ok: false, error: "恢复写入失败，且本机回滚也没有完成。重启 k_agent 会根据封存日志复原。" };
     }
     const detail = error instanceof Error ? error.message : "写入失败";
     return { ok: false, error: `恢复没有提交，已回到原数据（${detail}）。` };
@@ -200,6 +200,6 @@ export function reconcilePendingRestore(
     if (!snapshotsEqual(readRestoreRawSnapshot(storage), pending.previous)) throw new Error("回读不一致");
     return { ok: true, action: "rolled_back" };
   } catch {
-    return { ok: false, error: "kaii 没能根据恢复日志还原完整旧数据，已暂停自动保存。" };
+    return { ok: false, error: "k_agent 没能根据恢复日志还原完整旧数据，已暂停自动保存。" };
   }
 }

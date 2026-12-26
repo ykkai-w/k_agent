@@ -48,7 +48,7 @@ export default function WelcomePanel({ onSave, onSkip, onLocalSettings }: {
       if (event.key === "Escape" && !saving) onSkip();
     }}>
       <div className="welcome-sheet">
-        <header className="welcome-brand"><img src="./logos/kaii-k-a.svg" alt="" /><span>kaii-agent</span><small>桌面 AI 工作台</small></header>
+        <header className="welcome-brand"><img src="./logos/kaii-k-a.svg" alt="" /><span>k_agent</span><small>桌面 AI 工作台</small></header>
         <section className="welcome-intro">
           <span className="welcome-eyebrow">欢迎使用</span>
           <h1 ref={heading} tabIndex={-1}>把常用的 AI 工作放在一起。</h1>

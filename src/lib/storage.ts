@@ -483,7 +483,7 @@ export function saveConversations(conversations: Conversation[]): StorageResult 
           bytes: current.length,
           droppedConversations: 0,
           droppedMessages: 0,
-          error: "这份对话数据来自其他版本，kaii 已保留原数据，没有覆盖。",
+          error: "这份对话数据来自其他版本，k_agent 已保留原数据，没有覆盖。",
         };
       }
     } catch {
@@ -492,7 +492,7 @@ export function saveConversations(conversations: Conversation[]): StorageResult 
         bytes: current.length,
         droppedConversations: 0,
         droppedMessages: 0,
-        error: "对话数据无法读取，kaii 已保留原数据，没有覆盖。",
+        error: "对话数据无法读取，k_agent 已保留原数据，没有覆盖。",
       };
     }
   }
@@ -614,7 +614,7 @@ export function conversationToMarkdown(conversation: Conversation): string {
   const lines = [`# ${conversation.title}`, "", `导出时间：${new Date().toLocaleString("zh-CN")}`, `开始时间：${stamp}`, ""];
   for (const message of conversation.messages) {
     if (!message.content.trim()) continue;
-    lines.push(message.role === "user" ? "## 我" : "## kaii", "");
+    lines.push(message.role === "user" ? "## 我" : "## k_agent", "");
     if (message.document) lines.push(`> 附了文档：${message.document.name}`, "");
     if (message.attachment) lines.push(`> 附了图片：${message.attachment.name}`, "");
     lines.push(message.content.trim(), "");

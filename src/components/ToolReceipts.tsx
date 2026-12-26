@@ -55,7 +55,7 @@ function ApprovalPrompt({
   return (
     <div className="tool-approval">
       <p>
-        kaii-agent 想{isCommand ? "运行命令" : "改文件"}：<b>{receipt.summary || receipt.intent}</b>
+        k_agent 想{isCommand ? "运行命令" : "改文件"}：<b>{receipt.summary || receipt.intent}</b>
       </p>
       {receipt.detail && (
         receipt.previewInvalid
@@ -146,7 +146,7 @@ export function ToolReceiptList({
   if (!receipts.length) return null;
   const undoable = receipts.filter((receipt) => receipt.canRollback && !receipt.rolledBack);
   return (
-    <div className="tool-receipts" aria-label="kaii-agent 这次做了什么">
+    <div className="tool-receipts" aria-label="k_agent 这次做了什么">
       {receipts.map((receipt) => (
         <ToolReceiptCard key={receipt.callId} receipt={receipt} onRollback={onRollback} onDecide={onDecide} />
       ))}

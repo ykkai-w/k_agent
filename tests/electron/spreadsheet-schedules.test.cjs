@@ -245,11 +245,11 @@ test("最多 20 个定时任务", () => {
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
-test("界面上必须说明 kaii-agent 关闭时不会运行", () => {
+test("界面上必须说明 k_agent 关闭时不会运行", () => {
   // 这是一条真实的限制。任何时候被改掉都应该让测试红，
   // 而不是悄悄把一个做不到的承诺留在界面上。
   const panel = fs.readFileSync(path.join(__dirname, "../../src/components/SchedulePanel.tsx"), "utf8");
-  assert.match(panel, /kaii-agent 关闭时不会运行/);
+  assert.match(panel, /k_agent 关闭时不会运行/);
   assert.match(panel, /忙碌时会等当前回答结束/);
 });
 

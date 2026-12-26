@@ -39,7 +39,7 @@ else process.env.KAII_ELECTRON_TEST = previousTestMode;
 const temporaryDirectories = [];
 
 function tempSandbox() {
-  const base = fs.mkdtempSync(path.join(os.tmpdir(), "kaii-agent-test-"));
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), "k_agent-test-"));
   temporaryDirectories.push(base);
   const project = path.join(base, "project");
   const userData = path.join(base, "userdata");
@@ -53,7 +53,7 @@ test.after(() => {
   for (const directory of temporaryDirectories) fs.rmSync(directory, { recursive: true, force: true });
 });
 
-test("workspace grant refuses system roots, home and kaii's own data directory", () => {
+test("workspace grant refuses system roots, home and k_agent's own data directory", () => {
   const { base, project, userData } = tempSandbox();
   for (const forbidden of ["/", os.homedir(), path.join(os.homedir(), "Library"), userData]) {
     assert.throws(() => workspace.assertGrantableDirectory(forbidden, userData), /不能|授权/);
@@ -2387,7 +2387,7 @@ test("syntax verification only fires for the file types it really understands", 
   assert.equal(fs.existsSync(path.join(project, "__pycache__")), false, "语法检查不得偷写 pyc");
 });
 
-test("a failed atomic rename leaves neither a changed target nor a kaii temp file", async () => {
+test("a failed atomic rename leaves neither a changed target nor a k_agent temp file", async () => {
   const { project, userData } = tempSandbox();
   const target = path.join(project, "locked.txt");
   fs.writeFileSync(target, "before\n");

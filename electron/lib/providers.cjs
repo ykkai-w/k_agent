@@ -59,7 +59,7 @@ const PROVIDERS = Object.freeze({
     contextWindow: 131_072,
     preferNativeTools: true,
     // 普通对话可以把官方 web_search 直接交给 GLM。
-    // Agent 仍走 kaii 的预搜索，避免两套 tools 在同一请求里打架。
+    // Agent 仍走 k_agent 的预搜索，避免两套 tools 在同一请求里打架。
     nativeWebSearch: true,
     baseUrl: "https://open.bigmodel.cn/api/paas/v4",
     models: Object.freeze([{ id: "glm-4.5-air", label: "glm-4.5-air" }]),
@@ -343,7 +343,7 @@ function resolveEndpoint({ providerId, modelId, userDataPath, localPort }) {
   };
 }
 
-// 只有“GLM 原生搜索参数/工具本身”报错时才可以退回 kaii 搜索。
+// 只有“GLM 原生搜索参数/工具本身”报错时才可以退回 k_agent 搜索。
 // 模型过载、余额不足、网络断开等普通错误不得重试，否则可能重复计费。
 function isNativeWebSearchError(providerId, error) {
   if (providerId !== "zhipu") return false;

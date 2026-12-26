@@ -108,7 +108,7 @@ test("electron-builder 合同包含三个原生 helper，且当前二进制真�
 test("应用内标志和 macOS 图标来自同一份圆环闪电 Logo", (t) => {
   const svgPath = path.join(ROOT, "public", "logos", "kaii-k-a.svg");
   const svg = fs.readFileSync(svgPath, "utf8");
-  assert.match(svg, /<title[^>]*>一个圆环与一道闪电组成的 kaii 标志<\/title>/);
+  assert.match(svg, /<title[^>]*>一个圆环与一道闪电组成的 k_agent 标志<\/title>/);
   assert.equal((svg.match(/data-part="bolt-ink"/g) || []).length, 1, "主图只能有一道闪电");
   assert.equal((svg.match(/data-part="circle-ink"/g) || []).length, 1, "主图只能有一个圆环");
   assert.equal((svg.match(/data-part="circle-carrier"/g) || []).length, 1, "圆环也要有米白套印底");

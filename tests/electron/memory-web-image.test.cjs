@@ -40,11 +40,11 @@ test("memory CRUD is explicit, persistent and archived instead of deleted", () =
 
 test("memory validation and retrieval are bounded", () => {
   const userData = tempDirectory();
-  const a = memory.createMemory(userData, { content: "kaii 项目使用 Electron", kind: "project" });
+  const a = memory.createMemory(userData, { content: "k_agent 项目使用 Electron", kind: "project" });
   memory.createMemory(userData, { content: "写作时避免套话", kind: "preference", pinned: true });
   assert.throws(() => memory.createMemory(userData, { content: "" }));
   assert.throws(() => memory.createMemory(userData, { content: "x", extra: true }));
-  const selected = memory.selectRelevantMemories(memory.listMemories(userData), "kaii 用什么框架？", { limit: 1 });
+  const selected = memory.selectRelevantMemories(memory.listMemories(userData), "k_agent 用什么框架？", { limit: 1 });
   assert.equal(selected[0].id, a.id);
   const isolated = tempDirectory();
   memory.createMemory(isolated, { content: "DMR 项目使用 Python", kind: "project" });
@@ -84,13 +84,13 @@ test("memory provenance is backward compatible and audit history is append-only"
 
 test("relevance retrieval excludes superseded and disputed memories by default", () => {
   const userData = tempDirectory();
-  const valid = memory.createMemory(userData, { content: "kaii 使用 Electron 框架", kind: "project" });
-  memory.createMemory(userData, { content: "kaii 使用 Electron 框架（已失效）", status: "superseded", reason: "新证据已替代" });
-  memory.createMemory(userData, { content: "kaii 使用 Electron 框架（有争议）", status: "disputed", reason: "来源尚未核实" });
-  const selected = memory.selectRelevantMemories(memory.listMemories(userData), "kaii Electron");
+  const valid = memory.createMemory(userData, { content: "k_agent 使用 Electron 框架", kind: "project" });
+  memory.createMemory(userData, { content: "k_agent 使用 Electron 框架（已失效）", status: "superseded", reason: "新证据已替代" });
+  memory.createMemory(userData, { content: "k_agent 使用 Electron 框架（有争议）", status: "disputed", reason: "来源尚未核实" });
+  const selected = memory.selectRelevantMemories(memory.listMemories(userData), "k_agent Electron");
   assert.deepEqual(selected.map((item) => item.id), [valid.id]);
   // 旧的纯内存调用方没有 status，仍按 valid 处理。
-  assert.equal(memory.selectRelevantMemories([{ ...valid, status: undefined }], "kaii Electron").length, 1);
+  assert.equal(memory.selectRelevantMemories([{ ...valid, status: undefined }], "k_agent Electron").length, 1);
 });
 
 test("DuckDuckGo parser decodes results and rejects private URLs", () => {

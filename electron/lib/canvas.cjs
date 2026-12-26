@@ -92,7 +92,7 @@ function buildCanvasPrompt({ action, document, start, end, note }) {
     action: definition,
     selection,
     systemContent: [
-      "你是 kaii 的写作画布。用户正在编辑一篇文档，选中了其中一段要你改。",
+      "你是 k_agent 的写作画布。用户正在编辑一篇文档，选中了其中一段要你改。",
       "只输出改好之后的那一段本身，直接替换原文用。",
       "不要重复整篇文档，不要加引号或代码块包裹，不要写“修改后：”这类前缀，不要解释你改了什么。",
       "上下文只是给你参考语气和衔接的，不要把它一起输出。",

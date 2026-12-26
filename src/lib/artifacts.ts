@@ -56,7 +56,7 @@ export function extractArtifacts(messageId: string, content: string): Artifact[]
       code,
       lineCount,
       title,
-      fileName: `${title.replace(/[\\/:*?"<>|\s]+/g, "-").slice(0, 40) || "kaii"}.${extension}`,
+      fileName: `${title.replace(/[\\/:*?"<>|\s]+/g, "-").slice(0, 40) || "k_agent"}.${extension}`,
     });
     index += 1;
   }
